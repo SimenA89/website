@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <base href=".">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-3d.css">
     <script defer src="script.js"></script>
+    <script defer src="script-3d.js"></script>
     <title>Simen Fredheim Aronsen - AI Developer Portfolio</title>
     <meta name="description" content="Portfolio of Simen Fredheim Aronsen, an AI Developer and Data Scientist based in Bergen, Norway.">
     <meta property="og:title" content="Simen Fredheim Aronsen - AI Developer Portfolio">
@@ -14,50 +16,193 @@
     <meta property="og:image" content="images/IMG_0593.jpg">
     <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="loading">
     <button id="themeToggle" type="button">Lys modus</button>
     <site-header current-page="home"></site-header>
 
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Floating Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
     <main>
-        <section id="showcase">
+        <!-- HERO SECTION -->
+        <section id="showcase" class="hero-3d">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>AI Developer &amp; Data Scientist</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Transforming</span>
+                    <span class="title-line highlight">Complex Data</span>
+                    <span class="title-line">Into</span>
+                    <span class="title-line gradient-text">Intelligent Solutions</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Building production-ready ML systems, neural architectures, and data-driven applications that solve real-world problems.
+                </p>
+                <div class="hero-actions">
+                    <a href="projects.html" class="button primary">
+                        <span>View My Work</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/SimenA89" target="_blank" class="button secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="6">0</span>
+                        <span class="stat-label">Featured Projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="4">0</span>
+                        <span class="stat-label">Core Expertise Areas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="20">0</span>
+                        <span class="stat-label">Technologies Mastered</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="1">0</span>
+                        <span class="stat-label">Passionate Developer</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3D Hero Visualization Area -->
+            <div id="hero-3d-container" class="hero-3d-visual"></div>
+
+            <div class="scroll-indicator">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- EXPERTISE SECTION -->
+        <section id="expertise" class="section-3d">
             <div class="container">
-                <h1>AI Developer &amp; Data Scientist</h1>
-                <p>Transforming complex data into intelligent, actionable solutions</p>
-                <div class="button-group" style="justify-content: center;">
-                    <a href="projects.html" class="button">View My Work</a>
-                    <a href="https://github.com/SimenA89" target="_blank" class="button outline">GitHub Profile</a>
+                <header class="section-header">
+                    <span class="section-tag">Core Expertise</span>
+                    <h2>Where Data Meets Intelligence</h2>
+                    <p>Four pillars of my technical foundation, each representing deep practical experience</p>
+                </header>
+                
+                <div class="expertise-grid" id="expertise-grid">
+                    <!-- Cards will be injected by JS -->
                 </div>
             </div>
         </section>
 
-        <section id="skills">
+        <!-- FEATURED PROJECTS PREVIEW -->
+        <section id="featured-projects" class="section-3d">
             <div class="container">
-                <h2 style="text-align: center; margin-bottom: 10px;">Core Expertise</h2>
-                <div class="skill-container">
-                    <div class="skill">
-                        <h3>Machine Learning</h3>
-                        <p>Proficient in designing and deploying ML pipelines, utilizing frameworks like Scikit-learn, PyTorch, and TensorFlow.</p>
-                    </div>
-                    <div class="skill">
-                        <h3>Data Analysis</h3>
-                        <p>Expert in extracting deep insights from complex datasets using SQL, Pandas, and BI tools like PowerBI and Tableau.</p>
-                    </div>
-                    <div class="skill">
-                        <h3>Deep Learning</h3>
-                        <p>Experienced in architecting neural networks for computer vision and advanced predictive modeling.</p>
-                    </div>
-                    <div class="skill">
-                        <h3>NLP</h3>
-                        <p>Skilled in natural language processing, semantic search, and fine-tuning transformer models (BERT).</p>
-                    </div>
+                <header class="section-header">
+                    <span class="section-tag">Featured Work</span>
+                    <h2>Projects That Push Boundaries</h2>
+                    <p>A selection of production systems and research implementations</p>
+                </header>
+                
+                <div class="projects-carousel" id="projects-carousel">
+                    <!-- Project cards will be injected by JS -->
+                </div>
+                
+                <div class="section-cta">
+                    <a href="projects.html" class="button primary">
+                        Explore All Projects
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <section class="container" style="padding-top: 20px;">
-            <div style="background: var(--card-bg); padding: 40px; border-radius: 16px; box-shadow: var(--card-shadow); border: 1px solid var(--card-border);">
-                <h2>About Me</h2>
-                <p>I'm Simen Fredheim Aronsen, an AI Developer and Data Scientist based in Bergen, Norway. With a strong background in applied data science and system development, I specialize in creating innovative solutions to complex problems. My passion lies in leveraging cutting-edge AI technologies to drive meaningful insights and build impactful software applications.</p>
+        <!-- ABOUT PREVIEW -->
+        <section id="about-preview" class="section-3d about-section-3d">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <header class="section-header" style="text-align: left;">
+                            <span class="section-tag">About Me</span>
+                            <h2>Simen Fredheim Aronsen</h2>
+                            <p class="section-subtitle">AI Developer &amp; Data Scientist from Bergen, Norway</p>
+                        </header>
+                        <p class="about-text">
+                            I'm an AI Developer and Data Science graduate passionate about leveraging cutting-edge technologies to solve complex problems. My journey began with a fascination for machine learning algorithms and their potential to transform industries.
+                        </p>
+                        <p class="about-text">
+                            Today, I specialize in designing end-to-end ML pipelines, architecting neural networks for computer vision and NLP, and building scalable data applications. I believe in ethical AI development and creating solutions that make a tangible impact.
+                        </p>
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span>Applied Data Science Graduate</span>
+                            </div>
+                            <div class="highlight-item">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span>Production ML Systems</span>
+                            </div>
+                            <div class="highlight-item">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span>Ethical AI Advocate</span>
+                            </div>
+                        </div>
+                        <a href="about.html" class="button primary">
+                            Learn More About Me
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="about-visual" id="about-3d-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section id="tech-stack" class="section-3d">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">Technology Stack</span>
+                    <h2>Tools of the Trade</h2>
+                    <p>Modern stack for building intelligent, scalable systems</p>
+                </header>
+                <div class="tech-cloud" id="tech-cloud"></div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section id="cta" class="section-3d cta-section">
+            <div class="container">
+                <div class="cta-content" id="cta-3d-container">
+                    <div class="cta-text">
+                        <h2>Ready to Build Something Intelligent?</h2>
+                        <p>Whether you're looking for a collaborator, have a challenging problem to solve, or just want to talk about the future of AI — let's connect.</p>
+                        <div class="cta-actions">
+                            <a href="contact.html" class="button primary">
+                                Get In Touch
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/SimenA89" target="_blank" class="button secondary">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                View My Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
